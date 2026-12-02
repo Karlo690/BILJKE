@@ -9,3 +9,96 @@ class Biljka:
         self.zalijevanje_ljeti=zalijevanje_ljeti
         self.datum=datum
         
+from datetime import datetime
+#OVO BI BIO SAD OVAJ DIO KOJI SE TIČE OVOG ZADNJEG DIJELA ZNAČI  UNIJET NOVE I STARE BILJKE OD OPCIONALNOG DATUMA
+#1.KORAK: LISTA BILJKE NA POĆETKU.MI JOS NEMAMO DATOTEKU PA CE BITI PRAZNA LISTA .SVAKA BILJKA CE BITI KAO NEKI PODSKUP U KOJEM CE BITI SADRŽAVANI ATRIBUTI BILJKE.
+#datum oblika DD.MM.GGGG.
+#funkcija koja vraća današnji datum u tome obliku
+def dohvati_danasnji_datum():
+    sada=datetime.now()
+    dan=sada.day
+    mjesec=sada.month
+    godina=sada.year
+
+    dan_tekst=str(dan)
+    if dan<10:
+        dan_tekst="0"+dan_tekst
+    mjesec_tekst=str(mjesec)
+    if mjesec<10:
+        mjesec_tekst="0"+mjesec_tekst
+    godina_tekst=str(godina)
+    datum_tekst=dan_tekst+"."+mjesec_tekst+"."+godina_tekst
+    return datum_tekst
+#2.KORAK:FUNKCIJA KOJA PROVJERAVA JELI DATUM U DOBROME OBLIKU DD.MM.GGGG.
+def je_li_datum_ispravan(datum_tekst):
+    dijelovi=datum_tekst.split(".")
+    if len(dijelovi)!=3:
+        return False
+    dan_str=dijelovi[0]
+    mjesec_str=dijelovi[1]
+    godina_str=dijelovi[2]
+    if not dan_str.isdigit():
+        return False
+    if not mjesec_str.isdigit():
+        return False
+    if not godina_str.isdigit():
+        return False
+    if len(dan_str)!=2:
+        return False
+    if len(mjesec_str)!=2:
+        return False
+    if len(godina_str)!=4:
+        return False
+    dan=int(dan_str)
+    mjesec=int(mjesec_str)
+    godina=int(godina_str)
+    if mjesec<1 or mjesec>12:
+        return False
+    if dan<1 or dan>31:
+        return False
+    if godina<0 or godina>9999:
+        retrun False
+
+    return True
+#KORAK3:FUNKCIJA ZA SIGURSN UNOS BROJA VEĆEGA OD NULE.
+def unesi_broj(poruka):
+    while True:
+        unos=input(poruka)
+        unos=unos.strip()
+        if unos.isdigit():
+            broj=int(unos)
+            if broj>0:
+                return broj
+        print("Ovdje moramo unijesti ispravan broj koji je veci od nule.")
+
+#KORAK4:FUNKCIJA ZA UNOS DATUMA PO VOLJI.
+def unesi_datum():
+    while True:
+        print("Upisi neki datum nebitno je.")
+        unos=input()
+        unos=unos.strip()
+        if unos=="":
+            danas=dohvati_danasnji_datum()#ovo pziv one metode odozgora
+            print("Koristi se današnji datum:"+danas)
+            return danas
+        tocno=je_li_datum_ispravan(unos)
+        if tocno:
+            return unos
+        print("Datum ovdje onda nije u dobrom obliku.")
+#KORAK 5.FUNCKIJA KOJA CE NAM ISPISATI SVE BILJKE U NASOJ LISTI(DATOTECI):
+def ispisi_sve_biljke(ispisi):
+    print("")
+    print("---POPIS BILJAKA---")#ovo je neki univerzalni ispsi u printu da nam bude kao zaglavlje uredno kada cemo uci u datoteku
+    broj_biljaka=len(biljke)
+    if broj_biljaka==0:
+        print("Nema nijedne biljke u listi.")
+        return
+    i=0 #pomocna varijabla
+    while i<broj_biljaka:
+        biljka=biljke[i]
+        redni_broj=i+1
+        naziv=biljka["naziv"]
+        ljeto=biljka[zalijevanje_ljeto]#sada tu vec polako dodajemo osnovne atribute za biljku
+        zima=biljka[zalijevanje_zima]
+        
+        
