@@ -8,9 +8,10 @@ class Biljka:
         self.naziv=naziv
         self.zalijevanje_zimi=zalijevanje_zimi
         self.zalijevanje_ljeti=zalijevanje_ljeti
+        self.gnojenje=gnojenje
         self.datum=datum
 
-        
+
 #PROGRAM OTVARA DATOTETKU I PRETVARA GA U LISTU OBJEKTA BILJAKA, ZNAČI KAO REZULTAT IZLAZI LISTA SA POPISOM SVIH BILJAKA
 def lista_biljaka():    
     with open ("biljke.csv","rt",encoding="utf-8") as ulazna:
@@ -116,3 +117,4 @@ def ispisi_sve_biljke(ispisi):
 
     
 
+s = lista_biljaka()
