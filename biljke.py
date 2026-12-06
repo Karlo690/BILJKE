@@ -1,6 +1,7 @@
+from datetime import datetime
+import csv
 
-with open ("biljke.txt","rt",encoding="utf-8") as ulazna:
-    tekst=ulazna.readlines()
+
 
 class Biljka:
     def __init__(self,naziv,zalijevanje_zimi,zalijevanje_ljeti,gnojenje,datum):
@@ -8,8 +9,19 @@ class Biljka:
         self.zalijevanje_zimi=zalijevanje_zimi
         self.zalijevanje_ljeti=zalijevanje_ljeti
         self.datum=datum
+
         
-from datetime import datetime
+#PROGRAM OTVARA DATOTETKU I PRETVARA GA U LISTU OBJEKTA BILJAKA, ZNAČI KAO REZULTAT IZLAZI LISTA SA POPISOM SVIH BILJAKA
+def lista_biljaka():    
+    with open ("biljke.csv","rt",encoding="utf-8") as ulazna:
+        biljke=[] 
+        biljke_csv = csv.reader(ulazna, quotechar= "|", quoting=csv.QUOTE_MINIMAL )
+        for row in biljke_csv:
+            biljka=Biljka(row[0],row[1],row[2],row[3],row[4])
+            biljke.append(biljka)
+        return biljke
+
+    
 #OVO BI BIO SAD OVAJ DIO KOJI SE TIČE OVOG ZADNJEG DIJELA ZNAČI  UNIJET NOVE I STARE BILJKE OD OPCIONALNOG DATUMA
 #1.KORAK: LISTA BILJKE NA POČETKU.MI JOS NEMAMO DATOTEKU PA CE BITI PRAZNA LISTA .SVAKA BILJKA CE BITI KAO NEKI PODSKUP U KOJEM CE BITI SADRŽAVANI ATRIBUTI BILJKE.
 #datum oblika DD.MM.GGGG.
@@ -57,7 +69,7 @@ def je_li_datum_ispravan(datum_tekst):
     if dan<1 or dan>31:
         return False
     if godina<0 or godina>9999:
-        retrun False
+        return False
 
     return True
 #KORAK3:FUNKCIJA ZA SIGURSN UNOS BROJA VEĆEGA OD NULE.
@@ -100,5 +112,7 @@ def ispisi_sve_biljke(ispisi):
         naziv=biljka["naziv"]
         ljeto=biljka[zalijevanje_ljeto]#sada tu vec polako dodajemo osnovne atribute za biljku
         zima=biljka[zalijevanje_zima]
-        
-        
+
+
+    
+
