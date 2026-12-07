@@ -111,8 +111,35 @@ def ispisi_sve_biljke(ispisi):
         biljka=biljke[i]
         redni_broj=i+1
         naziv=biljka["naziv"]
-        ljeto=biljka[zalijevanje_ljeto]#sada tu vec polako dodajemo osnovne atribute za biljku
-        zima=biljka[zalijevanje_zima]
+        ljeto=biljka["zalijevanje_ljeto"]#sada tu vec polako dodajemo osnovne atribute za biljku
+        zima=biljka["zalijevanje_zima"]
+        gnojidba=biljka["gnojidba"]
+        datum=biljka["datum"]
+
+        print(str(redni_broj)+"."+naziv)#ovo sad naznam kak. nes sam zamislio al cu vjv brisat
+        print("Zalijevanje ljeti:svakih"+str(ljeto)+"dana")
+        print("Zalijevanje zimi:svakih"+str(zima)+"dana")
+        print("Gnojenje:svakih"+str(gnojidba)+"dana")
+        print("Datum:"+datum)
+        i=i+1
+#KORAK 6:sad bi ovo trebalo valjda bit kao dodavanje nove biljke u listu to je kao onaj moji dio a klara ce negdje unutar svoje stavit
+def dodaj_biljku(biljke):
+    print("")
+    print("--NOVA BILJKA--")#ovo je sam radi dizajna , ima u udzbeniku ponesto od toga 
+    while True:
+        naziv=input("Unesi naziv biljke:")
+        naziv=naziv.strip()#da ga razdvoji
+        if naziv!="":#to je dsad klasicna probvra
+            break
+        print("Mora se nes ispisat bezveze.")
+    ljeto=unesi_broj("Svakih koliko dana se zalijeva ljeti?")
+    zima=unesi_broj("Svakih  koliko dana se zalijeva sad ide zimi.")
+    gnojidba=unesi_broj("Svakih koliko dana je gnojidba?")
+    datum=unesi_datum()
+    #e sad ide nes kaj bi trebalo definirat bas kad on unese novu biljku nezz
+    nova_biljka=[]
+    nova_biljka=
+        
 
 
     
