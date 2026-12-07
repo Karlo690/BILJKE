@@ -17,10 +17,13 @@ def lista_biljaka():
     with open ("biljke.csv","rt",encoding="utf-8") as ulazna:
         biljke=[] 
         biljke_csv = csv.reader(ulazna, quotechar= "|", quoting=csv.QUOTE_MINIMAL )
+
         for row in biljke_csv:
-            biljka=Biljka(row[0],row[1],row[2],row[3],row[4])
-            biljke.append(biljka)
+            if je_li_datum_ispravan(row[4]) and unesi_broj(row[1]) and unesi_broj(row[2]) and unesi_broj(row[3]):
+                biljka=Biljka(row[0],row[1],row[2],row[3],row[4])
+                biljke.append(biljka)    
         return biljke
+    
 
     
 #OVO BI BIO SAD OVAJ DIO KOJI SE TIČE OVOG ZADNJEG DIJELA ZNAČI  UNIJET NOVE I STARE BILJKE OD OPCIONALNOG DATUMA
