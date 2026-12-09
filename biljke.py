@@ -141,7 +141,15 @@ def dodaj_biljku(biljke):
     datum=unesi_datum()
     #e sad ide nes kaj bi trebalo definirat bas kad on unese novu biljku nezz
     nova_biljka=[]
-    nova_biljka=
+     nova_biljka=[]
+    nova_biljka["zalijevanje_ljeti"]=ljeto
+    nova_biljka=["zalijevanje_zimi"]=zima
+    nova_biljka=["gnojidba"]=gnojidba
+    nova_biljka=["datum"]=datum
+    nova_biljka.append
+    print("Nova biljka je:"+naziv)
+#korak 7:sad je ovo onda brisanje po volji odabrane biljke iz liste
+    
         
 
 
