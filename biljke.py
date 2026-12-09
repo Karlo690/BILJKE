@@ -148,3 +148,17 @@ def dodaj_biljku(biljke):
     
 
 s = lista_biljaka()
+
+
+
+#ispis u datoteku otprilike, nije još gotovo
+def izradi_dokumetn(naziv_biljke,raspored):
+    naziv_datoteke=naziv_biljke+".txt"
+
+    with open(naziv_datoteke,'w',encoding='utf-8') as izlazna:
+        izlazna.write(naziv_biljke.upper())
+        izlzna.write("RASPORED NJEGE BILJKE:\n\n")
+        for stavka in raspored:
+            izlazna.write("[]"+stavka["datum"]+"-")
+izlazna.write(stavka["aktivnost"]+"\n")
+    #Dokument je izrađen
