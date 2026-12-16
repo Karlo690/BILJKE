@@ -27,4 +27,4 @@ def ispisi_sve_biljke(ispisi):
 biljke = []
 ispisi_sve_biljke(biljke)
 
-#nemamo listu pa ne ispisuje ništa
+#nemamo listu pa ne ispisuje ništa 
