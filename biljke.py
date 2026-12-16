@@ -6,25 +6,40 @@ import csv
 class Biljka:
     def __init__(self,naziv,zalijevanje_zimi,zalijevanje_ljeti,gnojenje,datum):
         self.naziv=naziv
-        self.zalijevanje_zimi=zalijevanje_zimi
-        self.zalijevanje_ljeti=zalijevanje_ljeti
-        self.gnojenje=gnojenje
+        self.zalijevanje_zimi=int(zalijevanje_zimi)
+        self.zalijevanje_ljeti=int(zalijevanje_ljeti)
+        self.gnojenje=int(gnojenje)
         self.datum=datum
 
 
 #PROGRAM OTVARA DATOTETKU I PRETVARA GA U LISTU OBJEKTA BILJAKA, ZNAČI KAO REZULTAT IZLAZI LISTA SA POPISOM SVIH BILJAKA
-def lista_biljaka():    
-    with open ("biljke.csv","rt",encoding="utf-8") as ulazna:
-        biljke=[] 
-        biljke_csv = csv.reader(ulazna, quotechar= "|", quoting=csv.QUOTE_MINIMAL )
+def lista_biljaka():  
+    biljke=[]   
+    with open ("biljke.csv","r",encoding="utf-8") as ulazna:
+        biljke_csv = csv.DictReader(ulazna)
 
         for row in biljke_csv:
-            if je_li_datum_ispravan(row[4]) and unesi_broj(row[1]) and unesi_broj(row[2]) and unesi_broj(row[3]):
-                biljka=Biljka(row[0],row[1],row[2],row[3],row[4])
-                biljke.append(biljka)    
-        return biljke
+            naziv=row["Naziv"].strip()
+            zima=row["frekvencijaZ"].strip()
+            ljeto=row["frekvencijaL"].strip()
+            gnojenje=row["frekvencijaG"].strip()
+            datum=row["datum"].strip()
+
+            if (naziv !=""and je_li_broj_ispravan(zima) and je_li_broj_ispravan(ljeto) and je_li_broj_ispravan(gnojenje) and je_li_datum_ispravan(datum)):
+                biljka=Biljka(naziv,zima,ljeto,gnojenje,datum)
+                biljke.append(biljka)
+    
+    return biljke
     
 
+
+def je_li_broj_ispravan(unos):
+    unos=unos.strip()
+    if unos.isdigit():
+        broj=int(unos)
+        if broj>0:
+            return True
+    return False
     
 #OVO BI BIO SAD OVAJ DIO KOJI SE TIČE OVOG ZADNJEG DIJELA ZNAČI  UNIJET NOVE I STARE BILJKE OD OPCIONALNOG DATUMA
 #1.KORAK: LISTA BILJKE NA POČETKU.MI JOS NEMAMO DATOTEKU PA CE BITI PRAZNA LISTA .SVAKA BILJKA CE BITI KAO NEKI PODSKUP U KOJEM CE BITI SADRŽAVANI ATRIBUTI BILJKE.
@@ -141,7 +156,7 @@ def dodaj_biljku(biljke):
     datum=unesi_datum()
     #e sad ide nes kaj bi trebalo definirat bas kad on unese novu biljku nezz
     nova_biljka=[]
-     nova_biljka=[]
+    nova_biljka=[]
     nova_biljka["zalijevanje_ljeti"]=ljeto
     nova_biljka=["zalijevanje_zimi"]=zima
     nova_biljka=["gnojidba"]=gnojidba
@@ -155,18 +170,25 @@ def dodaj_biljku(biljke):
 
     
 
-s = lista_biljaka()
+biljke = lista_biljaka()
+ispisi_sve_biljke(biljke)
+dodaj_biljku(biljke)
+ispisi_sve_biljke(biljke)
 
 
 
 #ispis u datoteku otprilike, nije još gotovo
-def izradi_dokumetn(naziv_biljke,raspored):
+def izradi_dokument(naziv_biljke,raspored):
     naziv_datoteke=naziv_biljke+".txt"
 
     with open(naziv_datoteke,'w',encoding='utf-8') as izlazna:
         izlazna.write(naziv_biljke.upper())
-        izlzna.write("RASPORED NJEGE BILJKE:\n\n")
-        for stavka in raspored:
-            izlazna.write("[]"+stavka["datum"]+"-")
-izlazna.write(stavka["aktivnost"]+"\n")
+        izlazna.write("RASPORED NJEGE BILJKE:\n\n")
+
+        if len(raspored)==0:
+            izlazna.write("Nema planiranih zalijevanja i gnojenja.\n")
+        else:
+            for stavka in raspored:
+                izlazna.write("[]"+stavka["datum"]+"-")
+                izlazna.write(stavka["aktivnost"]+"\n")
     #Dokument je izrađen
