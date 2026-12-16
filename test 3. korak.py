@@ -13,4 +13,4 @@ def unesi_broj(poruka):
 broj = unesi_broj("Unesi broj veći od nule: ")
 print("Uspješno unesen broj:", broj)
 
-#vraća sve dobro i za -5, abc, 0
+#vraća sve dobro i za -5, abc, 0,
