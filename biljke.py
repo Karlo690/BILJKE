@@ -15,19 +15,27 @@ class Biljka:
 #PROGRAM OTVARA DATOTETKU I PRETVARA GA U LISTU OBJEKTA BILJAKA, ZNAČI KAO REZULTAT IZLAZI LISTA SA POPISOM SVIH BILJAKA
 def lista_biljaka():  
     biljke=[]   
-    with open ("biljke.csv","r",encoding="utf-8") as ulazna:
-        biljke_csv = csv.DictReader(ulazna)
+    try: 
+        with open ("biljke.csv","r",encoding="utf-8") as ulazna:
+            biljke_csv = csv.DictReader(ulazna)
 
-        for row in biljke_csv:
-            naziv=row["Naziv"].strip()
-            zima=row["frekvencijaZ"].strip()
-            ljeto=row["frekvencijaL"].strip()
-            gnojenje=row["frekvencijaG"].strip()
-            datum=row["datum"].strip()
+            for row in biljke_csv:
+                naziv=row["Naziv"].strip()
+                zima=row["frekvencijaZ"].strip()
+                ljeto=row["frekvencijaL"].strip()
+                gnojenje=row["frekvencijaG"].strip()
+                datum=row["datum"].strip()
 
-            if (naziv !=""and je_li_broj_ispravan(zima) and je_li_broj_ispravan(ljeto) and je_li_broj_ispravan(gnojenje) and je_li_datum_ispravan(datum)):
-                biljka=Biljka(naziv,zima,ljeto,gnojenje,datum)
-                biljke.append(biljka)
+                if (naziv !=""and je_li_broj_ispravan(zima) and je_li_broj_ispravan(ljeto) and je_li_broj_ispravan(gnojenje) and je_li_datum_ispravan(datum)):
+                    biljka=Biljka(naziv,zima,ljeto,gnojenje,datum)
+                    biljke.append(biljka)
+
+                else:
+                    print("Neipravan zapis: ",naziv)
+    except FileNotFoundError:
+        print("Nije pronađena datoteka biljke.csv")
+    except KeyError as greska:
+        print("Nedostaje stupac u datoteci: ",greska)
     
     return biljke
     
