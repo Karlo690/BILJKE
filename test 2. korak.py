@@ -31,6 +31,8 @@ def je_li_datum_ispravan(datum_tekst):
     return True
 
 # TEST, ispisuje True ili False ako je dobro ili nije, treba ispisati prema  ovo me što piše sa strane
+#sam treba još dodat dio kao ak se unese tipa 32.12(datum ne postoji),
+#bilo bi dobro da se ispiše nekakva greška
 print(je_li_datum_ispravan("16.12.2026"))  # True
 print(je_li_datum_ispravan("01.01.2027"))  # True
 print(je_li_datum_ispravan("25.12.2026"))  # True
